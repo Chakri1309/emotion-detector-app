@@ -1,0 +1,9 @@
+{
+  "name": "affect-emotion-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time, on-device facial emotion recognition running in the browser (TensorFlow.js).",
+  "scripts": {
+    "dev": "npx serve . -l 3000"
+  }
+}

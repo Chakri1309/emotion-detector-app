@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AFFECT — Real-Time Facial Emotion Scanner</title>
+<meta name="description" content="Real-time facial emotion recognition running entirely in your browser." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        <path d="M12 3V6M12 18V21M3 12H6M18 12H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-text">AFFECT<span class="brand-dot">·</span><span class="brand-sub">emotion scanner</span></span>
+  </div>
+  <div class="status-cluster">
+    <span class="status-chip" id="modelStatus"><span class="dot dot-pending"></span>loading model</span>
+    <span class="status-chip" id="fpsChip">-- fps</span>
+  </div>
+</header>
+
+<main class="stage">
+
+  <section class="viewport-card">
+    <div class="viewport" id="viewport">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- signature: scanning sweep line -->
+      <div class="scan-sweep" id="scanSweep" aria-hidden="true"></div>
+
+      <!-- corner reticle frame -->
+      <div class="reticle" aria-hidden="true">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+      </div>
+
+      <div class="viewport-hud">
+        <span class="hud-rec"><span class="rec-dot"></span>LIVE</span>
+        <span class="hud-res" id="resChip">--×--</span>
+      </div>
+
+      <div class="idle-placeholder" id="idlePlaceholder">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M15 8a3 3 0 11-6 0 3 3 0 016 0zM12 14c-4 0-7 2-7 4.5V20h14v-1.5c0-2.5-3-4.5-7-4.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <p id="idleText">Requesting camera access…</p>
+      </div>
+    </div>
+
+    <div class="viewport-footer">
+      <div class="confidence-track">
+        <span class="confidence-label">DETECTION CONFIDENCE</span>
+        <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill"></div></div>
+        <span class="confidence-value" id="confidenceValue">0%</span>
+      </div>
+      <button class="ghost-btn" id="toggleCamBtn" type="button">Pause</button>
+    </div>
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-heading">
+      <h1>EMOTIONS</h1>
+      <span class="panel-sub" id="dominantTag">— NO SIGNAL —</span>
+    </div>
+
+    <ul class="emotion-list" id="emotionList">
+      <!-- rows injected by script.js -->
+    </ul>
+
+    <div class="panel-footer">
+      <div class="stability-row">
+        <span>Stability</span>
+        <div class="stability-track"><div class="stability-fill" id="stabilityFill"></div></div>
+      </div>
+      <p class="panel-note">Smoothed over a rolling window · runs locally, nothing leaves your browser</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <span>On-device inference via TensorFlow.js — no frames are uploaded anywhere.</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
